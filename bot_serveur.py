@@ -286,9 +286,11 @@ async def on_ready():
 
         # Poste le panneau de personnalisation d'expérience
         pch = discord.utils.find(lambda c: isinstance(c, discord.TextChannel) and "personnalisation" in c.name, g.channels)
-        if pch:`n            pmsgs = [m async for m in pch.history(limit=5)]`n            if not any(m.author == bot.user for m in pmsgs):
-            e = discord.Embed(title="✨ Personnalise ton expérience — Empire de Aysskooo_", description="Dis-nous sur quelles plateformes tu suis **Aysskooo_** pour obtenir tes badges exclusifs sur ton profil :", color=0x8B5CF6)
-            await pch.send(embed=e, view=PersonalizeView())
+        if pch:
+            pmsgs = [m async for m in pch.history(limit=5)]
+            if not any(m.author == bot.user for m in pmsgs):
+                e = discord.Embed(title="✨ Personnalise ton expérience — Empire de Aysskooo_", description="Dis-nous sur quelles plateformes tu suis **Aysskooo_** pour obtenir tes badges exclusifs sur ton profil :", color=0x8B5CF6)
+                await pch.send(embed=e, view=PersonalizeView())
 
 @bot.event
 async def on_member_join(member):
