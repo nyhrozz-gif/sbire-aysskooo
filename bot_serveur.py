@@ -1,4 +1,22 @@
-﻿import os, time, random, asyncio, datetime, requests, discord
+﻿import os, threading
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+class RenderHealth(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot Online")
+    def log_message(self, *args):
+        pass
+
+def start_web():
+    port = int(os.environ.get("PORT", "10000"))
+    server = HTTPServer(("0.0.0.0", port), RenderHealth)
+    server.serve_forever()
+
+threading.Thread(target=start_web, daemon=True).start()
+
+import time, random, asyncio, datetime, requests, discord
 from discord import app_commands
 from discord.ext import commands, tasks
 from dotenv import load_dotenv
@@ -608,4 +626,5 @@ async def setup_hook():
         periodic_member_sync.start()
 
 bot.run(TOKEN)
+
 
